@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173b55">
+<meta name="description" content="Program belajar interaktif 14 hari: membaca Latin, Iqro, hafalan surah, dan pra-menulis.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Belajar 14 Hari">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Program Belajar 14 Hari</title>
+<style>
+:root{--navy:#173b55;--blue:#3478a8;--mint:#dff4e9;--cream:#fff8ec;--ink:#233746;--muted:#647887;--line:#e3eaf0;--white:#fff;--gold:#f4bd4f;--purple:#8065aa}
+*{box-sizing:border-box}body{margin:0;background:#f4f7f9;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.5}
+header{background:linear-gradient(130deg,#173b55,#286b7c);color:white;padding:28px 18px 34px}
+.hero,.wrap{max-width:1050px;margin:auto}.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;font-weight:700}
+h1{font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.12;margin:8px 0}.hero p{max-width:700px;margin:10px 0 0;color:#e5f0f5}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.pill{background:#ffffff20;border:1px solid #ffffff35;border-radius:99px;padding:6px 11px;font-size:.83rem}
+.wrap{padding:18px 14px 55px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:-25px;position:relative}
+.stat{background:white;border-radius:15px;padding:13px;box-shadow:0 5px 18px #173b5510}.stat b{display:block;font-size:1.35rem;color:var(--navy)}.stat span{font-size:.78rem;color:var(--muted)}
+nav{display:flex;gap:8px;overflow:auto;padding:18px 0 12px;position:sticky;top:0;background:#f4f7f9;z-index:5}
+nav button,.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;background:#e7eef3;color:var(--navy);white-space:nowrap}
+nav button.active,.btn.primary{background:var(--navy);color:white}.btn.light{background:#edf3f6}.btn.small{padding:7px 10px;font-size:.84rem}
+.panel{display:none}.panel.active{display:block}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;margin:10px 0;box-shadow:0 3px 12px #173b5508}
+h2{font-size:1.35rem;margin:0 0 8px;color:var(--navy)}h3{font-size:1.03rem;margin:0 0 8px;color:var(--navy)}p{margin:6px 0}.muted{color:var(--muted);font-size:.9rem}
+.progressbar{height:10px;background:#e8eef2;border-radius:20px;overflow:hidden}.progressbar span{display:block;height:100%;width:0;background:#32a477;transition:width .2s}
+.daygrid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:12px 0}.daybtn{padding:11px 4px;border:1px solid var(--line);background:white;border-radius:10px;cursor:pointer;font-weight:700;color:var(--ink)}.daybtn.selected{background:var(--navy);color:white}.daybtn.done{border-color:#37a477;background:#e5f6ee}.daybtn.selected.done{background:var(--navy)}
+.lesson-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.lesson{border:1px solid var(--line);border-radius:13px;padding:13px}.lesson .emoji{font-size:1.5rem}.lesson label{display:flex;gap:9px;align-items:flex-start;margin:10px 0;cursor:pointer}.lesson input{margin-top:5px;accent-color:#27885f}
+.task{background:#f7fafb;border-radius:10px;padding:10px;margin:8px 0}.tag{display:inline-block;font-size:.75rem;font-weight:700;border-radius:99px;padding:3px 8px;background:#e9f1f6;color:#315a73}
+table{width:100%;border-collapse:collapse;font-size:.91rem}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--navy);background:#f5f8fa}
+.schedule{display:grid;grid-template-columns:110px 1fr;gap:0}.schedule div{padding:9px;border-bottom:1px solid var(--line)}.schedule .time{font-weight:700;color:var(--navy)}
+textarea,input[type=text]{width:100%;border:1px solid #d8e1e7;border-radius:10px;padding:10px;font:inherit}
+.rating{display:flex;gap:7px;flex-wrap:wrap}.rating label{border:1px solid var(--line);border-radius:9px;padding:7px 9px;font-size:.84rem;cursor:pointer}.rating input{accent-color:#27885f}
+.notice{background:var(--cream);border-left:4px solid var(--gold);padding:12px;border-radius:9px;font-size:.9rem}
+.success{background:var(--mint);padding:13px;border-radius:12px;color:#205d43}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:20px}
+@media(max-width:650px){.stats{grid-template-columns:repeat(2,1fr)}.lesson-grid{grid-template-columns:1fr}.daygrid{grid-template-columns:repeat(7,minmax(0,1fr))}.daybtn{font-size:.85rem;padding:9px 2px}.schedule{grid-template-columns:88px 1fr}th,td{font-size:.84rem;padding:8px 5px}}
+@media print{header{background:#173b55!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}nav,.btn,.daygrid{display:none!important}.panel{display:block!important}.card{break-inside:avoid}body{background:white}}
+
+.material{background:#f2f8fb;border:1px solid #d9e8ef;border-radius:11px;padding:11px;margin-top:10px;font-size:.9rem;line-height:1.65}
+.material strong{color:#173b55}.material-title{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;font-weight:800;color:#3478a8;margin-bottom:4px}
+.arabic{font-size:1.35rem;font-weight:700;direction:rtl;unicode-bidi:isolate;display:inline-block;line-height:2}
+
+</style>
+</head>
+<body>
+<header><div class="hero">
+<div class="eyebrow">Program liburan belajar · usia 5 tahun</div>
+<h1>🌟 My 14-Day Holiday<br>Learning Program</h1>
+<p>Belajar sambil bermain selama 14 hari. Empat fokus: membaca Latin, pengenalan Iqro, hafalan surat pendek, dan kesiapan menulis.</p>
+<div class="pills"><span class="pill">📖 Latin Reading</span><span class="pill">🌙 Iqro</span><span class="pill">🕌 Hafalan</span><span class="pill">✏️ Pre-Writing</span></div>
+<div class="pills" style="align-items:center">
+<button class="btn light" id="installApp" type="button" style="display:none">⬇️ Pasang Aplikasi</button>
+<span class="pill" id="connectionStatus" aria-live="polite">Memeriksa koneksi…</span>
+</div>
+</div></header>
+<main class="wrap">
+<section class="stats">
+ <div class="stat"><b id="doneDays">0/14</b><span>Hari terpantau</span></div>
+ <div class="stat"><b id="doneTasks">0/56</b><span>Aktivitas selesai</span></div>
+ <div class="stat"><b id="stars">0 ⭐</b><span>Bintang terkumpul</span></div>
+ <div class="stat"><b id="percent">0%</b><span>Progress program</span></div>
+</section>
+<nav>
+<button class="active" data-tab="tracker">📅 Program 14 Hari</button>
+<button data-tab="schedule">⏰ Jadwal Harian</button>
+<button data-tab="curriculum">📚 Materi & Target</button>
+<button data-tab="evaluation">🏆 Evaluasi</button>
+</nav>
+
+<section id="tracker" class="panel active">
+<div class="card">
+<h2>Perjalanan Belajar</h2><p class="muted">Pilih hari, buka bahan ajar pada setiap pelajaran, kerjakan bersama anak, lalu tandai sesi selesai. Progress tersimpan otomatis di browser perangkat ini.</p>
+<div class="progressbar"><span id="mainBar"></span></div><div class="daygrid" id="dayGrid"></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+<h2 id="dayTitle">Hari 1</h2><span class="tag" id="weekTag">Minggu 1 · Fondasi</span>
+</div>
+<p id="dayTheme" class="muted"></p>
+<div class="lesson-grid" id="lessonCards"></div>
+<div class="card" style="padding:13px;margin-top:14px;background:#f8fafb">
+<h3>Catatan orang tua</h3><textarea id="dayNote" rows="3" placeholder="Contoh: Anak membaca 8 kata dengan mandiri; masih perlu bantuan membedakan beberapa huruf hijaiyah."></textarea>
+<p class="muted">Catatan tersimpan otomatis untuk hari yang dipilih.</p>
+</div>
+<div style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap"><button class="btn light" id="prevDay">← Hari sebelumnya</button><button class="btn primary" id="nextDay">Hari berikutnya →</button></div>
+</div>
+<div class="notice">⭐ Berikan pujian atas usaha anak. Jika anak lelah, pendekkan sesi atau lanjutkan materi pada hari berikutnya. Tidak perlu memaksakan semua target selesai.</div>
+</section>
+
+<section id="schedule" class="panel">
+<div class="card">
+<h2>⏰ Jadwal Rutin Harian</h2><p class="muted">Empat pelajaran utama diletakkan pada pagi hari saat anak masih segar.</p>
+<div class="schedule" id="scheduleList"></div>
+</div>
+<div class="card"><h3>Prinsip pelaksanaan</h3>
+<ul><li>Latin: 20 menit.</li><li>Iqro: 15 menit.</li><li>Hafalan: 10–15 menit.</li><li>Pra-menulis: 15 menit.</li><li>Sediakan jeda pendek di antara sesi.</li><li>Sore dan malam untuk bermain, keluarga, ibadah, serta murajaah santai.</li></ul>
+</div>
+</section>
+
+<section id="curriculum" class="panel">
+<div class="card"><h2>📖 Kurikulum Membaca Latin</h2><p class="muted">Target: membaca kata baru dengan blending, bukan menebak dari gambar.</p><div id="latinTable"></div><div class="notice">Saat anak kesulitan, minta ia membunyikan huruf satu per satu, gabungkan menjadi suku kata, lalu baca kata utuh. Pseudowords hanya latihan bunyi, bukan kata untuk dihafal.</div></div>
+<div class="card"><h2>🌙 Kurikulum Iqro</h2><p class="muted">Target: mengenal bentuk huruf hijaiyah dan mulai memahami harakat dasar. Urutan berikut adalah urutan pengenalan latihan, bukan urutan halaman baku Iqro.</p><div id="iqroTable"></div><div class="notice">Gunakan buku Iqro 1 dan dampingi pelafalan dengan benar. Jangan mengejar halaman; ulangi huruf yang masih tertukar.</div></div>
+<div class="card"><h2>🕌 Kurikulum Hafalan Surat</h2><p class="muted">Target: membangun kebiasaan mendengar dan menirukan bacaan Al-Qur’an. Al-Fatihah menjadi surat pertama yang dipelajari.</p><div id="hafalanTable"></div><div class="notice">Bacakan potongan ayat dengan tartil, gunakan murottal dari qari yang sama, dan tirukan sedikit demi sedikit. Jika belum siap, lanjutkan pengulangan tanpa menambah ayat baru.</div></div>
+<div class="card"><h2>✏️ Kurikulum Pra-Menulis</h2><p class="muted">Target: mengembangkan kekuatan jari, koordinasi tangan-mata, dan kontrol alat tulis sebelum menulis alfabet.</p><div id="writingTable"></div><div class="notice">Gunakan krayon tebal atau pensil pendek yang nyaman. Bermain plastisin, menjepit pompom, meremas spons, dan meronce juga membantu motorik halus.</div></div>
+</section>
+
+<section id="evaluation" class="panel">
+<div class="card"><h2>🏆 Evaluasi Hari ke-7 dan ke-14</h2><p class="muted">Penilaian bersifat pengamatan, bukan ujian. Pilih hasil yang paling menggambarkan kemampuan anak.</p>
+<h3>Hari ke-7</h3><div id="eval7"></div>
+<h3 style="margin-top:20px">Hari ke-14</h3><div id="eval14"></div>
+</div>
+<div class="card"><h3>Pedoman penilaian</h3><p><span class="tag" style="background:#e2f5e9;color:#236343">Mandiri</span> Bisa tanpa bantuan.</p><p><span class="tag" style="background:#fff3d9;color:#805b16">Dengan bantuan</span> Bisa dengan contoh atau petunjuk.</p><p><span class="tag">Perlu latihan</span> Masih memerlukan pengulangan.</p><textarea id="evalNotes" rows="4" placeholder="Catatan evaluasi akhir dan materi yang perlu dilanjutkan..."></textarea></div>
+<div class="card"><h3>🎉 Apresiasi</h3><p>Rayakan usaha anak setelah hari ke-7 dan hari ke-14. Hadiah dapat berupa buku cerita, mainan edukasi kecil, atau kegiatan menyenangkan bersama keluarga. Jangan mencabut bintang ketika anak belum mampu.</p></div>
+</section>
+<footer>Program Belajar 14 Hari · Bahan ajar lengkap tersedia pada setiap sesi. Progress tersimpan di browser lokal perangkat ini.</footer>
+</main>
+<script>
+const curriculum = {
+latin:[
+["Review kata sederhana","Membaca 10 kata: mata, sapi, buku, bola, meja, topi, nasi, kaki, roti, paku."],
+["Blending suku kata","Gabungkan ma-ta, sa-pi, bu-ku, bo-la. Tunjuk huruf dan bunyikan perlahan."],
+["Kata baru","Baca topi, roti, kaki, nasi, paku. Ulangi kata tanpa gambar."],
+["Membaca tanpa gambar","Pilih 8–10 kata yang belum dilatih hari ini; anak membaca dari kartu kata."],
+["Pseudowords","Latihan bunyi: mipa, sanu, biku, poma. Minta anak menguraikan bunyi."],
+["Konsonan akhir","Baca tas, ban, bus, jam. Perhatikan bunyi di akhir kata."],
+["Evaluasi minggu pertama","Baca 10 kata campuran. Catat kata yang lancar dan yang masih perlu bantuan."],
+["Kata dua suku kata","Baca rumah, makan, duduk, tidur. Pisahkan suku kata bila perlu."],
+["Variasi suku kata","Baca bunga, pintu, lampu, meja, kereta dengan pendampingan."],
+["Kalimat pendek","Baca: Ini bola. Itu meja. Ini buku."],
+["Kalimat sederhana","Baca: Adik minum susu. Budi baca buku. Ibu memasak."],
+["Cerita pendek","Baca cerita 3 kalimat dengan bantuan seperlunya, lalu tanyakan isi cerita."],
+["Membaca mandiri","Baca 10 kata baru dan 3 kalimat pendek tanpa petunjuk gambar."],
+["Evaluasi akhir","Baca 8–10 kata baru dan 2–3 kalimat sederhana. Bandingkan dengan hari pertama."]
+],
+iqro:[
+["ا ب ت ث","Kenali bentuk dan nama huruf. Cocokkan kartu huruf dengan contoh."],
+["ج ح خ","Amati bentuk dan posisi titik. Cari huruf yang disebut orang tua."],
+["د ذ ر ز","Permainan mengambil kartu huruf yang disebutkan."],
+["س ش ص ض","Kenali bentuk; kelompokkan huruf yang mirip."],
+["ط ظ ع غ","Lihat, dengar nama huruf, lalu tunjuk huruf yang diminta."],
+["ف ق ك ل","Cocokkan kartu huruf dan ulangi pengenalan sebelumnya."],
+["م ن و ه ي","Kenali huruf berikutnya dengan kartu dan permainan."],
+["Review huruf","Permainan tebak huruf dari kelompok huruf yang telah diperkenalkan."],
+["Fathah (َ)","Kenali tanda fathah dan dengarkan bunyi a pada contoh guru/orang tua."],
+["Kasrah (ِ)","Kenali tanda kasrah dan dengarkan bunyi i."],
+["Dammah (ُ)","Kenali tanda dammah dan dengarkan bunyi u."],
+["بَ بِ بُ","Dengarkan dan tirukan ba, bi, bu dengan pelafalan yang benar."],
+["تَ تِ تُ","Dengarkan dan tirukan ta, ti, tu."],
+["Review dan evaluasi","Kenali huruf yang telah dipelajari dan coba membedakan tiga harakat."]
+],
+hafalan:[
+["Mendengarkan Al-Fatihah","Dengarkan surat secara utuh 1–2 kali. Kenalkan bahwa surat ini dibaca dalam salat."],
+["Al-Fatihah ayat 1","Dengarkan dan tirukan potongan ayat pertama secara perlahan."],
+["Al-Fatihah ayat 2","Ulangi ayat pertama, lalu kenalkan ayat kedua."],
+["Al-Fatihah ayat 3","Murajaah ayat 1–2, lalu tirukan ayat ketiga."],
+["Al-Fatihah ayat 4","Ulangi ayat 1–3, lalu kenalkan ayat keempat."],
+["Al-Fatihah ayat 5","Ulangi ayat sebelumnya dan kenalkan ayat kelima."],
+["Murajaah ayat 1–5","Dengarkan dan coba ikuti rangkaian ayat 1–5. Tidak harus tanpa bantuan."],
+["Penguatan Al-Fatihah","Ulangi ayat 1–5. Jika siap, kenalkan ayat keenam."],
+["Al-Fatihah ayat 6","Dengarkan dan tirukan ayat keenam; ulangi potongan pendek."],
+["Al-Fatihah ayat 7","Kenalkan ayat ketujuh secara bertahap. Ayat ini lebih panjang, boleh dibagi."],
+["Murajaah Al-Fatihah","Coba rangkaikan surat dengan bantuan seperlunya."],
+["Pengenalan Al-Ikhlas","Dengarkan surat Al-Ikhlas secara utuh dan tirukan bagian awal."],
+["Al-Ikhlas","Latih ayat demi ayat sesuai kesiapan; jangan memaksa selesai."],
+["Murajaah","Ulangi bagian Al-Fatihah dan Al-Ikhlas yang telah dipelajari."]
+],
+writing:[
+["Eksplorasi alat tulis","Coret bebas di kertas besar dengan krayon tebal. Coba posisi duduk dan genggaman yang nyaman."],
+["Kekuatan jari","Remas plastisin, jepit pompom dengan penjepit besar, dan sobek kertas."],
+["Garis vertikal","Tarik garis dari atas ke bawah pada jalur lebar."],
+["Garis horizontal","Tarik garis dari kiri ke kanan; hubungkan dua gambar."],
+["Garis diagonal","Hubungkan titik-titik miring dengan jalur lebar."],
+["Garis lengkung","Buat gelombang dan lengkungan besar di udara lalu di kertas."],
+["Review garis","Ikuti jalur lurus, miring, dan lengkung dengan krayon."],
+["Lingkaran","Buat lingkaran besar mengelilingi gambar; gunakan gerakan lengan yang rileks."],
+["Bentuk dasar","Coba bentuk silang dan gabungkan garis menjadi bentuk sederhana."],
+["Pola gabungan","Ikuti urutan garis, lingkaran, lengkungan, dan zigzag."],
+["Menebalkan I, L, T","Tebalkan huruf besar dengan garis putus-putus dan ukuran besar."],
+["Menebalkan O, C, S","Ikuti bentuk huruf dengan jari dahulu, lalu krayon."],
+["Menulis bebas","Gambar sesuatu yang disukai dan coba meniru satu huruf pilihan."],
+["Evaluasi pra-menulis","Ikuti tiga pola garis dan coba menebalkan satu atau dua huruf."]
+]
+};
+
+const dailyMaterials = [{"latin": "<b>Kartu kata:</b> mata · sapi · buku · roti.<br><b>Blending:</b> ma–ta, sa–pi, bu–ku, ro–ti.<br><b>Cara:</b> tunjuk huruf dari kiri ke kanan, bunyikan, gabungkan suku kata, lalu baca kata utuh.", "iqro": "<span class='arabic'>ا　ب　ت　ث</span><br>Kenalkan nama: alif, ba, ta, tsa. Tunjuk satu per satu, dengarkan contoh, lalu anak menirukan. Fokus mengenali bentuk dasar.", "hafalan": "Dengarkan Surah Al-Fatihah utuh 1–2 kali dari audio tepercaya. Hari ini anak cukup mendengarkan. Ceritakan bahwa Al-Fatihah adalah surah pembuka dalam Al-Qur’an.", "writing": "Sediakan kertas besar dan krayon tebal. Ajak anak membuat coretan bebas, garis, titik, dan warna. Buat jalur untuk mobil mainan."}, {"latin": "<b>Kata:</b> roti · topi · kaki · susu.<br><b>Blending:</b> ro–ti, to–pi, ka–ki, su–su. Tepuk dua kali untuk tiap suku kata, lalu baca kata tanpa gambar.", "iqro": "<span class='arabic'>ج　ح　خ</span><br>Kenalkan jim, ha, kha. Perhatikan perbedaan titik dan bentuk. Pendamping mencontohkan pelafalan; anak menunjuk huruf yang disebut.", "hafalan": "Putar Al-Fatihah. Orang tua mencontohkan bagian awal/ayat pertama dengan potongan pendek. Anak boleh menirukan satu frasa; bila belum siap, cukup mendengar.", "writing": "Main playdough: remas, gulung jadi ular, cubit menjadi bola kecil. Pindahkan benda besar yang aman memakai penjepit besar dengan pengawasan."}, {"latin": "<b>Kata:</b> nasi · pita · kuda · meja.<br><b>Latihan suku kata:</b> na–si, pi–ta, ku–da, me–ja. Setelah membaca, anak memilih satu kata dan menyebut suku katanya.", "iqro": "<span class='arabic'>د　ذ　ر　ز</span><br>Kenalkan dal, dzal, ra, zai. Buat permainan: pendamping menyebut nama huruf, anak menunjuk kartu yang benar.", "hafalan": "Ulangi potongan Al-Fatihah yang didengar kemarin. Dengarkan contoh yang sama 2–3 kali. Tidak perlu menambah bagian baru bila anak belum nyaman.", "writing": "Buat 5 garis tegak tebal dari atas ke bawah. Anak menelusuri dengan jari dahulu, lalu krayon. Jadikan garis sebagai hujan atau batang pohon."}, {"latin": "<b>Kata:</b> bola · pita · kuda · meja.<br><b>Kalimat:</b> Ini bola. Itu meja. Ini buku.<br>Bacakan kalimat, lalu minta anak menunjuk setiap kata yang dibaca.", "iqro": "<span class='arabic'>س　ش　ص　ض</span><br>Kenalkan sin, syin, shad, dhad. Amati titik dan bentuk. Pilih dua huruf untuk dibandingkan, jangan terlalu banyak sekaligus.", "hafalan": "Ulangi potongan Al-Fatihah sebelumnya. Jika siap, kenalkan potongan berikutnya dengan contoh audio. Ulangi secara perlahan dan singkat.", "writing": "Latihan garis datar dari kiri ke kanan. Buat dua titik sebagai awal dan akhir; anak menghubungkannya seperti jalan menuju rumah."}, {"latin": "<b>Kata:</b> ikan · awan · roda · topi.<br><b>Latihan bunyi:</b> mipa · sanu. Kata ini tidak bermakna; gunakan untuk mengecek apakah anak membunyikan huruf, bukan menghafal bentuk kata.", "iqro": "<span class='arabic'>ط　ظ　ع　غ</span><br>Kenalkan tha, zha, ‘ain, ghain. Dengarkan pelafalan pendamping/guru. Anak cukup melihat, mendengar, dan mencoba menunjuk.", "hafalan": "Murajaah bagian Al-Fatihah yang sudah didengar. Orang tua membaca contoh dengan tartil, anak mengikuti hanya jika bersedia.", "writing": "Buat garis miring / dan \\ dengan ukuran besar. Jadikan atap rumah atau hujan miring. Tidak perlu menuntut garis lurus sempurna."}, {"latin": "<b>Kata:</b> tas · ban · bus · jam.<br><b>Fokus:</b> bunyi akhir /s/ pada tas dan bus, /n/ pada ban, /m/ pada jam. Baca perlahan sampai bunyi terakhir terdengar.", "iqro": "<span class='arabic'>ف　ق　ك　ل</span><br>Kenalkan fa, qaf, kaf, lam. Ulangi beberapa huruf lama melalui permainan kartu.", "hafalan": "Dengarkan potongan Al-Fatihah selanjutnya jika anak siap. Ayat atau potongan yang lebih panjang boleh dipecah menjadi bagian lebih kecil.", "writing": "Buat garis lengkung dan gelombang besar. Anak mengikuti dengan jari di udara, lalu menggambar ombak di kertas."}, {"latin": "<b>Ulangan:</b> mata · sapi · buku · roti · tas · ban.<br><b>Tantangan:</b> mipa · poma. Pilih 8–10 kata campuran; catat mana yang dibaca mandiri dan mana yang perlu bantuan.", "iqro": "Ulangi huruf dari Hari 1–6. Sebar kartu di meja; sebut satu nama huruf dan minta anak mengambil kartu yang sesuai. Tidak harus hafal semua.", "hafalan": "Dengarkan Al-Fatihah utuh. Ajak anak menirukan hanya bagian yang sudah dikenali. Rayakan keberanian mencoba.", "writing": "Pilih tiga pola yang sudah dicoba: tegak, datar, miring, lengkung, atau gelombang. Anak boleh memilih sendiri."}, {"latin": "<b>Kata:</b> ikan · awan · pintu · rumah.<br><b>Kalimat:</b> Ini ikan. Ibu di rumah. Pintu itu biru. Baca per kata, lalu ulangi satu kalimat utuh.", "iqro": "<span class='arabic'>م　ن　و　ه　ي</span><br>Kenalkan mim, nun, wau, ha, ya. Setelah itu, lakukan review huruf yang paling mudah diingat anak.", "hafalan": "Ulangi Al-Fatihah yang sudah dipelajari. Jika anak siap, lanjutkan potongan berikutnya dengan audio. Bagian akhir boleh dibagi beberapa sesi.", "writing": "Buat lingkaran besar mengelilingi gambar. Latih gerak melingkar dengan lengan rileks; jadikan balon, matahari, atau roda."}, {"latin": "<b>Kata:</b> kaki · susu · nasi · pintu.<br><b>Kalimat:</b> Kaki Budi kuat. Ibu beli nasi. Ajak anak membaca dengan menunjuk kata satu per satu.", "iqro": "<span class='arabic'>بَ　تَ</span><br>Kenalkan fathah: bunyi pendek “a” pada contoh ba dan ta. Gunakan contoh dari buku Iqro/guru, bukan sekadar menghafal simbol.", "hafalan": "Lanjutkan atau ulangi potongan Al-Fatihah. Pertahankan audio/qari yang sama agar anak terbiasa dengan contoh pelafalan.", "writing": "Gambar bentuk dasar: ○ lingkaran, △ segitiga, □ persegi. Anak meniru satu bentuk yang disukai; boleh menelusuri dengan jari."}, {"latin": "<b>Kata:</b> buku · roda · ikan · rumah.<br><b>Latihan:</b> bu–ku, ro–da, i–kan, ru–mah. Minta anak membaca pelan, tidak menebak dari konteks.", "iqro": "<span class='arabic'>بِ　تِ</span><br>Kenalkan kasrah: bunyi pendek “i”. Bandingkan ba/bi atau ta/ti dengan contoh pendamping.", "hafalan": "Ulangi potongan Al-Fatihah yang telah dikenal. Jika dua potongan sudah lancar dengan bantuan, coba sambungkan.", "writing": "Buat pola tegak–datar–tegak dan lengkung–lingkaran. Anak boleh mengikuti dengan jari sebelum memakai krayon."}, {"latin": "<b>Kata:</b> bola · meja · topi · kuda.<br><b>Kalimat:</b> Bola di meja. Topi Bima biru. Baca kalimat dengan tempo santai.", "iqro": "<span class='arabic'>بُ　تُ</span><br>Kenalkan dammah: bunyi pendek “u”. Bandingkan contoh ba/bi/bu hanya jika anak masih nyaman.", "hafalan": "Murajaah Al-Fatihah dari awal sampai bagian yang telah dikuasai. Tidak perlu mengulang semua ayat bila terlalu panjang.", "writing": "Tebalkan huruf besar I, L, T yang dibuat besar dan sederhana. Orang tua dapat membuat garis putus-putus tebal."}, {"latin": "<b>Cerita mini — Topi Bima:</b><br>Bima punya topi. Topi Bima biru. Bima pakai topi saat pergi.<br>Bacakan satu kalimat, minta anak membaca kata yang sudah dikenal.", "iqro": "<span class='arabic'>بَ　بِ　بُ</span><br>Ulangi ba, bi, bu dari contoh buku/guru. Anak mendengar perbedaan vokal pendek.", "hafalan": "Dengarkan Surah Al-Ikhlas utuh. Hari ini cukup mendengarkan dan mengenali surah baru. Tidak perlu langsung menghafal.", "writing": "Tebalkan O, C, S ukuran besar. Telusuri bentuk dengan jari lebih dahulu, lalu gunakan krayon."}, {"latin": "<b>Pilihan kata:</b> mata · sapi · buku · ikan · pintu.<br>Minta anak memilih tiga kata favorit untuk dibaca ulang. Tambahkan 2–3 kalimat sederhana jika siap.", "iqro": "<span class='arabic'>تَ　تِ　تُ</span><br>Ulangi ta, ti, tu. Bandingkan bunyi a, i, u secara lisan dengan bimbingan pendamping.", "hafalan": "Mulai menirukan satu potongan pendek Al-Ikhlas bersama audio/pendamping. Jika belum siap, dengarkan lagi.", "writing": "Gambar bebas: rumah, ikan, atau keluarga. Anak boleh mencoba meniru satu huruf pilihan tanpa tuntutan bentuk sempurna."}, {"latin": "<b>Perayaan membaca:</b> pilih 8–10 kata dari seluruh program dan 2–3 kalimat yang pernah dilatih. Boleh gunakan kartu kata tambahan.", "iqro": "Review huruf dan harakat yang sudah dikenalkan. Tunjuk huruf secara acak; beri bantuan bila lupa. Tidak perlu menuntaskan seluruh alfabet.", "hafalan": "Dengarkan dan ulangi bagian Al-Fatihah/Al-Ikhlas yang sudah dipelajari. Tidak wajib hafal penuh; yang penting kebiasaan mendengar dan mencoba.", "writing": "Pilih pola favorit, lalu buat gambar akhir. Jika anak ingin, minta ia menebalkan satu huruf besar."}];
+const themes=["Mulai petualangan belajar","Mengenal bunyi dan bentuk","Mencoba hal baru","Berlatih dengan mandiri","Petualangan kata dan huruf","Menguatkan kemampuan","Review minggu pertama","Melangkah ke tahap berikutnya","Membaca dan mengenali pola","Mulai membaca kalimat","Menghubungkan kata","Menceritakan kembali","Berlatih mandiri","Perayaan dan evaluasi"];
+const schedules=[["06.30–07.00","Bangun, berdoa, merapikan tempat tidur"],["07.00–07.30","Mandi dan olahraga ringan"],["07.30–08.00","Sarapan"],["08.00–08.20","Membaca Latin"],["08.20–08.30","Istirahat"],["08.30–08.45","Iqro"],["08.45–09.00","Istirahat"],["09.00–09.15","Hafalan surat"],["09.15–09.30","Snack"],["09.30–09.45","Latihan pra-menulis"],["09.45–11.00","Bermain dan kreativitas"],["11.00–12.00","Mandi dan makan siang"],["12.00–13.30","Tidur siang / quiet time"],["13.30–15.30","Bermain bebas dan eksplorasi"],["15.30–16.00","Snack dan istirahat"],["16.00–17.00","Aktivitas keluarga / bermain luar"],["17.00–18.30","Mandi, ibadah, makan malam"],["18.30–18.45","Murajaah ringan / cerita"],["18.45–19.30","Waktu bersama keluarga"],["19.30–20.00","Persiapan tidur"]];
+const evals={
+7:[["Latin","Membaca 8 dari 10 kata latihan."],["Iqro","Mengenali sebagian huruf yang telah diperkenalkan."],["Hafalan","Mau mendengarkan dan mengikuti potongan Al-Fatihah."],["Menulis","Mencoba garis vertikal, horizontal, dan lengkung."]],
+14:[["Latin","Membaca 8–10 kata baru dan mencoba 2–3 kalimat."],["Iqro","Mengenali huruf yang dilatih dan mencoba membedakan harakat."],["Hafalan","Mengulang bagian Al-Fatihah yang dipelajari dan mulai Al-Ikhlas."],["Menulis","Mengikuti pola garis dan mencoba menebalkan huruf besar."]]
+};
+const STORE="holidayLearning14_v1";let state=JSON.parse(localStorage.getItem(STORE)||'{"days":{},"eval":{}}');let selected=1;
+function save(){localStorage.setItem(STORE,JSON.stringify(state));renderStats()}
+function dayData(n){return state.days[n]||(state.days[n]={checks:{},note:""})}
+function renderStats(){let tasks=0,done=0,days=0;for(let n=1;n<=14;n++){let d=dayData(n),c=Object.values(d.checks).filter(Boolean).length;tasks+=4;done+=c;if(c===4)days++}document.getElementById("doneDays").textContent=days+"/14";document.getElementById("doneTasks").textContent=done+"/56";document.getElementById("stars").textContent=done+" ⭐";document.getElementById("percent").textContent=Math.round(done/56*100)+"%";document.getElementById("mainBar").style.width=(done/56*100)+"%"}
+function renderDay(){let d=dayData(selected);document.getElementById("dayTitle").textContent="Hari "+selected;document.getElementById("weekTag").textContent=selected<=7?"Minggu 1 · Fondasi":"Minggu 2 · Penguatan";document.getElementById("dayTheme").textContent=themes[selected-1];document.getElementById("dayNote").value=d.note||"";
+let defs=[["latin","📖","Membaca Latin",20],["iqro","🌙","Iqro",15],["hafalan","🕌","Hafalan surat",15],["writing","✏️","Pra-menulis",15]];
+document.getElementById("lessonCards").innerHTML=defs.map(([key,emoji,name,min])=>{let [title,desc]=curriculum[key][selected-1];return `<div class="lesson"><div class="emoji">${emoji}</div><h3>${name} · ${min} menit</h3><b>${title}</b><p class="muted">${desc}</p><div class="material"><div class="material-title">Bahan belajar hari ${selected}</div>${dailyMaterials[selected-1][key]}</div><label><input type="checkbox" data-check="${key}" ${d.checks[key]?"checked":""}> <span>Sesi selesai</span></label></div>`}).join("");
+document.querySelectorAll("[data-check]").forEach(el=>el.addEventListener("change",e=>{d.checks[e.target.dataset.check]=e.target.checked;save();renderGrid()}));
+document.getElementById("dayNote").oninput=e=>{d.note=e.target.value;save()};renderGrid();renderStats()}
+function renderGrid(){document.getElementById("dayGrid").innerHTML=Array.from({length:14},(_,i)=>{let n=i+1,d=dayData(n),done=Object.values(d.checks).filter(Boolean).length===4;return `<button class="daybtn ${selected===n?"selected":""} ${done?"done":""}" data-day="${n}" aria-label="Hari ${n}">${n}${done?" ✓":""}</button>`}).join("");document.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{selected=+b.dataset.day;renderDay()})}
+function tableRows(key){return `<table><thead><tr><th style="width:55px">Hari</th><th>Materi</th><th>Latihan konkret</th></tr></thead><tbody>${curriculum[key].map((r,i)=>`<tr><td>${i+1}</td><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join("")}</tbody></table>`}
+function renderCurriculum(){for(let k of ["latin","iqro","hafalan","writing"])document.getElementById(k+"Table").innerHTML=tableRows(k)}
+function renderSchedule(){document.getElementById("scheduleList").innerHTML=schedules.map(r=>`<div class="time">${r[0]}</div><div>${r[1]}</div>`).join("")}
+function renderEval(){for(let n of [7,14])document.getElementById("eval"+n).innerHTML=evals[n].map(([s,t],i)=>`<div class="task"><b>${s}</b><p>${t}</p><div class="rating">${["Mandiri","Dengan bantuan","Perlu latihan"].map(v=>`<label><input type="radio" name="e${n}_${i}" value="${v}" ${state.eval[n+"_"+i]===v?"checked":""}> ${v}</label>`).join("")}</div></div>`).join("");document.querySelectorAll('input[type=radio][name^="e"]').forEach(el=>el.onchange=e=>{state.eval[e.target.name]=e.target.value;save()});document.getElementById("evalNotes").value=state.eval.notes||"";document.getElementById("evalNotes").oninput=e=>{state.eval.notes=e.target.value;save()}}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab))});
+document.getElementById("prevDay").onclick=()=>{selected=Math.max(1,selected-1);renderDay()};document.getElementById("nextDay").onclick=()=>{selected=Math.min(14,selected+1);renderDay()};
+renderSchedule();renderCurriculum();renderEval();renderDay();
+
+// PWA: instalasi dan dukungan offline
+let deferredInstallPrompt = null;
+const installButton = document.getElementById("installApp");
+const connectionStatus = document.getElementById("connectionStatus");
+
+function updateConnectionStatus(){
+  const online = navigator.onLine;
+  connectionStatus.textContent = online ? "● Online" : "● Offline — materi tetap tersedia";
+  connectionStatus.style.background = online ? "#dff4e9" : "#fff1d6";
+  connectionStatus.style.color = online ? "#205d43" : "#80551b";
+}
+window.addEventListener("online", updateConnectionStatus);
+window.addEventListener("offline", updateConnectionStatus);
+updateConnectionStatus();
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  installButton.style.display = "inline-block";
+});
+installButton.addEventListener("click", async () => {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  installButton.style.display = "none";
+});
+window.addEventListener("appinstalled", () => {
+  installButton.style.display = "none";
+  connectionStatus.textContent = "✓ Aplikasi terpasang";
+});
+
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("Service Worker aktif"))
+      .catch(err => console.error("Service Worker gagal:", err));
+  });
+}
+
+</script>
+</body></html>
